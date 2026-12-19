@@ -1,0 +1,4 @@
+Pon aquí tu CV en PDF con estos nombres:
+  cv-en.pdf  (en inglés)
+  cv-es.pdf  (en castellano)
+El botón «Descargar CV» de la ficha los encuentra solo.

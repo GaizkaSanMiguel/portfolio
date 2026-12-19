@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaizka San Miguel · Data portfolio</title>
+<meta name="description" content="Gaizka San Miguel, Business Data Analytics student. Graphs, predictive models, clustering and interactive data visuals.">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/intertight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduce');</script>
+</head>
+<body>
+
+<div id="loader" class="lined" aria-hidden="true"><div class="sig">
+<svg viewBox="210 322 470 156">
+<defs>
+<path class="sg" d="M497 386 C488 352 392 340 318 374 C250 405 236 458 292 463 C352 468 432 438 431 408 C430 393 407 392 384 401"/>
+<path class="sg" d="M214 424 C340 411 520 393 650 379"/>
+<path class="sg" d="M566 333 C561 324 545 323 541 333 C537 343 551 348 557 355 C563 363 556 375 541 375 C531 375 524 369 523 362 C522 356 528 354 531 358"/>
+<path class="sg" d="M566 374 C571 362 576 348 580 339 C583 333 587 336 586 343 C584 354 583 364 584 372 C588 356 594 341 601 337 C606 334 608 340 606 349 C604 359 603 366 605 372 C609 361 616 345 623 340 C628 337 630 343 628 352 C626 362 627 370 633 371 C646 372 660 359 672 351"/>
+</defs>
+<g class="ink"><path/><path/><path/><path/></g>
+</svg>
+<p class="sig-cap"><span>Gaizka San Miguel</span><span id="ldn">000</span></p>
+</div></div>
+<div id="curtain" class="lined" aria-hidden="true"><span id="curtainT"></span></div>
+<div id="tag" aria-hidden="true"></div>
+<div id="bar" aria-hidden="true"></div>
+<div id="plane" aria-hidden="true"></div>
+<svg id="notes" aria-hidden="true"></svg>
+<div id="peek" aria-hidden="true"></div>
+
+<div id="navZone" aria-hidden="true"></div>
+<div id="navTab" aria-hidden="true"><i></i><i></i><i></i></div>
+<header id="nav" class="on-blue">
+  <a class="logo" href="#top">Gaizka <em>San Miguel</em></a>
+  <nav class="pill" aria-label="Sections">
+    <span class="pill-ind"></span>
+    <a href="#index" data-sec="index"><sup>01</sup><span data-i18n="nav.projects">Projects</span></a>
+    <button type="button" data-atlas data-sec="atlas"><sup>02</sup><span data-i18n="nav.map">Map</span></button>
+    <a href="#skills" data-sec="skills"><sup>03</sup><span data-i18n="nav.skills">Skills</span></a>
+    <button type="button" data-talk data-sec="about"><sup>04</sup><span data-i18n="nav.about">About</span></button>
+    <i class="pill-prog"><b id="pillProg"></b></i>
+  </nav>
+  <div class="nav-r">
+    <button id="lang" class="lang" type="button"><i></i><span class="l-en">EN</span><span class="l-es">ES</span></button>
+    <button class="btn btn-blue" type="button" data-talk="write"><span data-i18n="nav.cta">Let's talk</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11 11 3M4.5 3H11v6.5"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <!-- 1 · start: the blueprint sheet, with the three projects fanned out on it -->
+  <section id="top" class="hero" data-name="s.top" data-tone="blue">
+    <div class="hero-card" id="heroCard">
+      <div class="frame" aria-hidden="true"><i class="rx tl"></i><i class="rx tr"></i><i class="rx bl"></i><i class="rx br"></i><div class="ruler rt" id="rulerT"></div><div class="ruler rl" id="rulerL"></div></div>
+      <svg class="dims" id="dims" aria-hidden="true"></svg>
+      <h1 class="hero-title" id="heroTitle">
+        <span class="ln"><span data-i18n="hero.a">I turn raw data</span></span>
+        <span class="ln"><span><span data-i18n="hero.b">into</span> <em id="heroEm" data-i18n="hero.c">answers</em></span></span>
+        <span class="ln"><span data-i18n="hero.d">people can read.</span></span>
+      </h1>
+      <div class="tblock" id="tblock">
+        <div class="tb-name"><span data-i18n="tb.by"></span><b data-i18n="hero.name"></b></div>
+        <div><span data-i18n="tb.proj"></span><b data-i18n="tb.projv"></b></div>
+        <div><span data-i18n="tb.scale"></span><b>1:1</b></div>
+        <div><span data-i18n="tb.date"></span><b>2026</b></div>
+        <div><span data-i18n="tb.sheet"></span><b>01 / 06</b></div>
+      </div>
+      <div class="hero-scroll"><i></i></div>
+      <div class="xh" id="xh" aria-hidden="true"><i class="xh-h"></i><i class="xh-v"></i><span id="xhT"></span></div>
+    </div>
+  </section>
+
+  <!-- 2 · how I work: three words, the projects stacked in the middle -->
+  <section id="intro" class="intro3" data-name="s.process" data-tone="ink">
+    <div class="in3-pin">
+      <div class="wrap in3">
+        <div class="in3-l">
+          <p class="kick"><span class="ul" data-i18n="intro.k"></span></p>
+          <p class="in2-s" id="inS"></p>
+          <ol class="in3-steps" id="inSteps"></ol>
+        </div>
+        <div class="in3-r" id="inEx" aria-hidden="true"></div>
+      </div>
+      <p class="in3-next wrap"><span data-i18n="in.next"></span><i></i></p>
+    </div>
+  </section>
+
+  <!-- 4 · every project in one list, with its tools -->
+  <section id="index" class="index" data-name="s.projects" data-tone="paper">
+    <div class="wrap">
+      <div class="graph" id="graph" data-tag data-title=""><div class="ix-head gr-head">
+        <p class="kick"><span class="ul" data-i18n="gr.k"></span></p>
+        <h2 class="h2"><span class="split-line"><span data-i18n="gr.t1"></span></span> <em class="split-line"><span data-i18n="gr.t2"></span></em></h2>
+        <p class="ix-sub" data-i18n="gr.hint3"></p>
+        <p class="gr-cue"><i></i><span data-i18n="gr.cue"></span></p>
+      </div><svg id="grSvg" aria-hidden="true"></svg><div id="grLab"></div></div>
+    </div>
+  </section>
+
+  <!-- 5 · skills: one at a time with arrows, or all of them side by side -->
+  <section id="skills" class="skills" data-name="s.skills" data-tone="ink">
+    <div class="wrap sk-head">
+      <div><p class="kick"><span class="ul" data-i18n="sk.k"></span></p>
+      <h2 class="h2"><span class="split-line"><span data-i18n="flow.t1"></span></span><br><em class="split-line"><span data-i18n="flow.t2"></span></em></h2>
+      <p class="sk-p" data-i18n="flow.p"></p></div>
+      <div class="seg sk-mode" id="skMode"><span class="seg-ind"></span><button type="button" data-m="one" class="on" data-i18n="sk.one"></button><button type="button" data-m="all" data-i18n="sk.all"></button></div>
+    </div>
+    <div class="sk-box" id="skBox">
+      <div class="sk-one" id="skOne">
+        <div class="sk-stick"><div class="wrap sk-grid">
+          <div class="sk-txt">
+            <p class="sk-num"><b id="skNum">01</b><span id="skOf">/ 07</span></p>
+            <h3 id="skName"></h3>
+            <p id="skDesc"></p>
+            <div class="pills" id="skTools"></div>
+            <div class="sk-where" id="skWhere"></div>
+          </div>
+          <div class="sk-right">
+            <div class="sk-vis" id="skVis"><i class="rx tl"></i><i class="rx tr"></i><i class="rx bl"></i><i class="rx br"></i><div class="fig sk-figc" id="skCanvas" data-fig="network"></div><span class="sk-fig" id="skFig"></span><span class="sk-bar"><b id="skBar"></b></span></div>
+            <p class="sk-hint"><i></i><span data-i18n="sk.drag"></span></p>
+            <ol class="sk-dots" id="skMini"></ol>
+          </div>
+        </div></div>
+      </div>
+      <div class="wrap sk-all" id="skAll" hidden><p class="sk-pick" data-i18n="sk.pick"></p><ol class="sk-cells" id="skCells"></ol></div>
+    </div>
+  </section>
+
+  <!-- 6 · the end: the signature again, and how to reach me -->
+  <section id="contact" class="end" data-name="s.contact" data-tone="blue">
+    <p class="kick end-k"><span class="ul" data-i18n="end.k"></span></p>
+    <div class="end-sig" aria-hidden="true"><svg viewBox="210 322 470 156"><defs>
+<path class="sg2" d="M497 386 C488 352 392 340 318 374 C250 405 236 458 292 463 C352 468 432 438 431 408 C430 393 407 392 384 401"/>
+<path class="sg2" d="M214 424 C340 411 520 393 650 379"/>
+<path class="sg2" d="M566 333 C561 324 545 323 541 333 C537 343 551 348 557 355 C563 363 556 375 541 375 C531 375 524 369 523 362 C522 356 528 354 531 358"/>
+<path class="sg2" d="M566 374 C571 362 576 348 580 339 C583 333 587 336 586 343 C584 354 583 364 584 372 C588 356 594 341 601 337 C606 334 608 340 606 349 C604 359 603 366 605 372 C609 361 616 345 623 340 C628 337 630 343 628 352 C626 362 627 370 633 371 C646 372 660 359 672 351"/>
+</defs><g class="ink2"><path/><path/><path/><path/></g></svg></div>
+    <button class="ct-big" type="button" data-talk="write"><span class="split-line"><span data-i18n="contact.big2"></span></span><i class="ct-go"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 11 11 3M4.5 3H11v6.5"/></svg></i></button>
+    <p class="ct-sub" data-i18n="contact.sub4"></p>
+    <div class="ct-btns">
+      <button class="btn btn-white btn-big" type="button" data-talk><span data-i18n="contact.open"></span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11 11 3M4.5 3H11v6.5"/></svg></button>
+      <a class="btn btn-ghost btn-big" href="https://github.com/GaizkaSanMiguel" target="_blank" rel="noopener"><span data-i18n="contact.gh"></span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11 11 3M4.5 3H11v6.5"/></svg></a>
+    </div>
+    <div class="ct-foot"><span>© 2026 Gaizka San Miguel</span><span>Aretxabaleta · <b id="clock">--:--</b></span><a href="#top" data-i18n="footer.top"></a></div>
+  </section>
+</main>
+
+<!-- about me: the same blueprint, with a portrait drawn in data points -->
+<div id="talk" class="lined" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="talkName" hidden>
+  <div class="tk">
+    <div class="tk-top"><span class="tk-k ul" data-i18n="talk.k"></span><div class="seg tk-seg" id="tkSeg"><span class="seg-ind"></span><button type="button" data-p="who" class="on" data-i18n="tk.tab1"></button><button type="button" data-p="write" data-i18n="tk.tab2"></button></div><button class="tk-close" id="talkClose" type="button"><i></i><span data-i18n="ui.close">Close</span></button></div>
+    <div class="tk-pages">
+    <div class="tk2 tk-page" id="tkWho" data-p="who">
+      <div class="pass" id="pass"><div class="ps-in">
+        <i class="ps-hole"></i>
+        <div class="ps-top"><span data-i18n="pass.k"></span><span>№ 0001</span></div>
+        <div class="pf-box" id="pfBox"><canvas id="portrait"></canvas></div>
+        <div class="ps-name"><h3>Gaizka <em>San Miguel</em></h3><p data-i18n="hero.role"></p></div>
+        <dl class="ps-dl" id="psDl"></dl>
+        <div class="ps-code" id="psCode"></div>
+        <a class="btn btn-blue btn-big ps-cv" id="cvBtn" href="cv/cv-en.pdf" download><span id="cvT"></span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 2v9M3 7.5 7 11.5l4-4M2.5 13h9"/></svg></a>
+        <p class="ps-cap"><span class="ul">Fig. 01</span><span id="pfCap"></span></p>
+      </div></div>
+      <div class="tk2-main">
+        <h2 id="talkName" class="tk-h"><span class="split-line"><span data-i18n="me.hi"></span></span> <em class="split-line"><span>Gaizka.</span></em></h2>
+        <p class="tk-lead" data-i18n="me.lead"></p>
+        <div class="tk-bio"><p data-i18n="me.lead2"></p><p data-i18n="me.like"></p></div>
+        <div class="tk-sec"><span class="ul" data-i18n="me.num"></span><div class="tk-nums" id="tkNums"></div></div>
+        <div class="tk-sec tk-ask"><span class="ul" data-i18n="me.ask"></span><div class="ask-q" id="askQ"></div><div class="ask-a" id="askA" aria-live="polite"></div></div>
+        <div class="tk-sec tk-how"><span class="ul" data-i18n="me.how"></span><ol class="tk-traits" id="tkTraits"></ol></div>
+        <div class="tk-seek"><span data-i18n="me.seek"></span><p data-i18n="about.note"></p></div>
+        <button type="button" class="tk-vcard" id="vOpen"><span class="tk-vplay"><i></i></span><span><b data-i18n="me.video"></b><small data-i18n="me.videop"></small></span><span class="tk-vthumb" aria-hidden="true"></span></button>
+        <div class="tk-sec"><span class="ul" data-i18n="me.path"></span><ol class="tk-line" id="tkLine"></ol></div>
+        <div class="tk-sec"><span class="ul" data-i18n="me.tools"></span><p class="tk-tip" data-i18n="me.toolstip"></p><div class="tk-tg" id="tkTools"></div><div class="tk-tinfo" id="tkTinfo" aria-live="polite"></div></div>
+        <div class="tk-btns"><button type="button" class="btn btn-white btn-big" data-tkp="write"><span data-i18n="tk.tab2"></span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11 11 3M4.5 3H11v6.5"/></svg></button><a class="btn btn-ghost btn-big" href="https://github.com/GaizkaSanMiguel" target="_blank" rel="noopener"><span data-i18n="contact.gh"></span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11 11 3M4.5 3H11v6.5"/></svg></a></div>
+      </div>
+    </div>
+    <div class="tk-write tk-page" id="tkWrite" data-p="write" hidden>
+      <div class="tw-side">
+        <h2 class="tk-h tw-h"><span class="split-line"><span data-i18n="w.t1"></span></span> <em class="split-line"><span data-i18n="w.t2"></span></em></h2>
+        <p class="tw-p" data-i18n="w.p"></p>
+        <dl class="tw-dl">
+          <div><dt data-i18n="w.avail"></dt><dd data-i18n="w.availv"></dd></div>
+          <div><dt data-i18n="w.where"></dt><dd data-i18n="contact.where"></dd></div>
+          <div><dt data-i18n="w.lang"></dt><dd data-i18n="me.langv"></dd></div>
+        </dl>
+        <div class="tw-links"><a class="tw-link" href="https://github.com/GaizkaSanMiguel" target="_blank" rel="noopener"><span>GitHub</span><b>github.com/GaizkaSanMiguel</b><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11 11 3M4.5 3H11v6.5"/></svg></a><a class="tw-link" id="cvLink2" href="#"><span data-i18n="w.cv"></span><b id="cvT2"></b><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11 11 3M4.5 3H11v6.5"/></svg></a></div>
+      </div>
+      <div class="tw-form">
+<form class="cform" id="cform" novalidate>
+      <label><span data-i18n="f.name"></span><input name="name" autocomplete="name"></label>
+      <label><span data-i18n="f.mail"></span><input name="email" type="email" autocomplete="email"></label>
+      <label class="wide"><span data-i18n="f.org"></span><input name="org" autocomplete="organization"></label>
+      <label class="wide"><span data-i18n="f.msg"></span><textarea name="msg" rows="3"></textarea></label>
+      <div class="cf-foot"><p class="cf-note" id="cfNote" aria-live="polite"></p><button class="btn btn-white btn-big" type="submit"><span data-i18n="f.send"></span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11 11 3M4.5 3H11v6.5"/></svg></button></div>
+    </form>
+      </div>
+    </div>
+    </div>
+  </div>
+  <div class="vmodal" id="vModal" hidden>
+    <div class="vm-in">
+      <div class="vm-top"><div class="tk-tabs" id="tkTabs"><span class="tk-ind"></span><button type="button" data-l="en" class="on" data-i18n="vid.en"></button><button type="button" data-l="es" data-i18n="vid.es"></button></div><button class="tk-close" id="vClose" type="button"><i></i><span data-i18n="ui.close">Close</span></button></div>
+      <div class="tk-vids" id="tkVids"></div>
+    </div>
+  </div>
+</div>
+
+<div id="atlas" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="atTitle" hidden>
+  <button type="button" class="at-home" id="atBack"><span class="at-globe" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><ellipse class="mer" cx="20" cy="20" rx="7" ry="17"/><ellipse class="mer m2" cx="20" cy="20" rx="13" ry="17"/><path d="M3 20h34M6 11h28M6 29h28"/></svg></span><span class="at-hw"><b>Gaizka <em>San Miguel</em></b><small><span data-i18n="at.back"></span> · Esc</small></span></button>
+  <nav class="at-index" id="atIndex" aria-label="Map"><a href="#atMap"><b>01</b><span data-i18n="at.i1"></span><i><s></s></i></a><a href="#atAll"><b>02</b><span data-i18n="at.i3"></span><i><s></s></i></a><a href="#work"><b>03</b><span data-i18n="at.i2"></span><i><s></s></i></a></nav>
+  <svg class="at-links" id="atLinks" aria-hidden="true"></svg>
+  <section class="at-map" id="atMap">
+    <div class="at-stage" id="mapx">
+      <aside class="at-side"><div class="at-head"><p class="kick"><span class="ul" data-i18n="gr.k"></span></p><h2 class="h2" id="atTitle"><span data-i18n="gr.t1"></span> <em data-i18n="gr.t2"></em></h2><p class="at-hint" data-i18n="at.hint"></p></div><div class="at-legend" id="atLegend"></div></aside>
+      <div class="mx-view" id="mxView"><div class="mx-world" id="mxWorld"><svg id="mxSvg" aria-hidden="true"></svg><div id="mxLab"></div></div>
+        <div class="mx-ctl"><button type="button" class="arr" id="mxOut" aria-label="Zoom out"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10"/></svg></button><button type="button" class="arr" id="mxIn" aria-label="Zoom in"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M7 2v10"/></svg></button><button type="button" class="mx-fit" id="mxFit" data-i18n="gr.reset"></button></div>
+        <div class="mx-peek" id="mxPeek" aria-hidden="true"></div>
+        <div class="mx-tools" id="atTools"></div>
+      </div>
+      <aside class="mx-panel" id="mxPanel" aria-live="polite"></aside>
+    </div>
+    <a class="at-down" href="#atAll"><span data-i18n="at.down"></span><i></i></a>
+  </section>
+
+  <section class="at-all" id="atAll">
+    <div class="wrap"><p class="kick"><span class="ul" data-i18n="at.i3"></span></p><h2 class="h2"><span data-i18n="at.all"></span></h2><p class="at-pp" data-i18n="at.allp"></p>
+    <div class="seg all-mode" id="allMode"><span class="seg-ind"></span><button type="button" data-m="grid" class="on" data-i18n="at.grid"></button><button type="button" data-m="list" data-i18n="at.listv"></button></div>
+    <ol class="pcs" id="pcs"></ol><ol class="rows" id="rows" hidden></ol>
+</div>
+  </section>
+  <!-- 3 · the projects I'm proudest of, one screen, switched with tabs or arrows -->
+  <section id="work" class="feat">
+    <div class="wrap ft-head">
+      <div><p class="kick"><span class="ul" data-i18n="ft.k"></span></p>
+      <h2 class="h2"><span class="split-line"><span data-i18n="ft.t1"></span></span> <em class="split-line"><span data-i18n="ft.t2"></span></em></h2></div>
+      <div class="ft-side"><p class="ft-sub" data-i18n="ft.sub"></p><svg class="ft-mini" id="ftMini" aria-hidden="true"></svg></div>
+    </div>
+    <div class="wrap ft-stage">
+      <div class="ft-txt" id="ftTxt"></div>
+      <div class="ft-vis" id="ftVis"></div>
+      <p class="fan-hint"><i></i><span data-i18n="ft.drag"></span></p>
+    </div>
+    <ol class="ft-tabs" id="ftTabs" hidden></ol>
+  </section>
+  <section class="at-ret" id="atRet"><p class="at-end" data-i18n="at.end"></p><button type="button" class="ret-ring" id="atBack2"><svg viewBox="0 0 120 120"><circle class="r0" cx="60" cy="60" r="54"/><circle class="r1" cx="60" cy="60" r="54" pathLength="1"/></svg><span><b data-i18n="at.pull"></b><small data-i18n="at.pull2"></small></span></button></section>
+</div>
+
+<div id="case" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="caseTitle" hidden>
+  <button class="cs-close" id="caseClose" type="button"><i></i><span data-i18n="ui.close">Close</span></button>
+  <div id="caseBody"></div>
+</div>
+
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
