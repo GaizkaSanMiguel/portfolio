@@ -1751,3 +1751,133 @@ html[lang=en] #nav.on-blue .lang .l-en,html[lang=es] #nav.on-blue .lang .l-es{co
   .sk-hint{display:none!important}
 }
 @media (max-width:360px){#nav .lang{display:none}}
+
+/* ===== v28: nothing on top of anything, and a proper phone layout ===== */
+/* tight headlines keep their letters close but their words apart */
+.hero-title,.h2,.in2-s,.ct-big,.pp-name,.tk-h,.ch-name,.sk-txt h3,.mx-panel h3,.pc h3,.cs-hero h2,.tb-name b,.ps-name h3{word-spacing:.07em}
+/* the box that hides a line while it slides in must not shave its first and last letters */
+.split-line{padding-left:.07em;padding-right:.07em;margin-left:-.07em;margin-right:-.07em}
+/* hero: the sheet starts under the bar */
+.frame{top:82px}
+#heroEm{margin-left:.16em}
+/* key words: the stroke is uncovered from left to right */
+.iw .u path{stroke-dasharray:none;stroke-dashoffset:0}
+.iw .u{clip-path:inset(-100% 104% -100% -4%)}
+.dr-g{stroke-dasharray:.008 .01!important;opacity:.4}
+.dr-live .dr-g{opacity:0}
+.in3-pin{padding-top:68px}
+@media (min-width:901px){
+  .in2-s{font-size:clamp(30px,min(4.4vw,7.2vh),76px)}
+  .in3-steps{margin-top:3.5vh}
+  .in3-steps li{padding:min(12px,1.3vh) 0}
+  .in3-next{margin-top:2.5vh}
+  .dr{max-height:68vh}
+}
+/* skills: caption of the figure and the tip each on their line */
+.sk-hint{margin-top:0}
+.sk-right{gap:38px}
+.sk-hint+.sk-dots{margin-top:-14px}
+/* project pages have their own dark text, whatever the colour of the page below */
+#case{color:#0d1330}
+.figs>div+div{padding-left:20px}
+.mx-x{z-index:2}
+.mx-ref{padding-right:44px}
+/* profile */
+.ask-q button.on::after{display:none}
+.tw-h em>span{line-height:1.02}
+.tk-nums div:nth-child(n){padding:18px 18px 16px}
+.tk-nums i{align-self:start;line-height:1.3}
+.at-side .kick{margin-bottom:12px}
+/* the proud ones: the planet waits below the title */
+#work .ft-head{padding-bottom:12vh}
+.burger,#mMenu{display:none}
+
+@media (max-width:900px){
+  .frame{top:70px}
+  .ruler.rl{display:none}
+  .hero-title{left:28px;right:16px;top:50%}
+  #heroEm{margin-left:.12em}
+  /* menu */
+  #nav .lang{display:none}
+  #nav .nav-r{gap:8px}
+  .burger{position:relative;display:block;width:44px;height:44px;margin-right:-10px;color:#0d1330}
+  .burger i{position:absolute;left:12px;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .4s var(--ease)}
+  .burger i:first-child{top:17px}.burger i:last-child{top:25px}
+  html.menu .burger i:first-child{transform:translateY(4px) rotate(45deg)}
+  html.menu .burger i:last-child{transform:translateY(-4px) rotate(-45deg)}
+  #nav.on-blue .burger{color:#fff}
+  html.atlas .burger{display:none}
+  #mMenu:not([hidden]){position:fixed;inset:0;z-index:159;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:84px 20px calc(28px + env(safe-area-inset-bottom));background:#1f45d9;color:#fff;overflow-y:auto;overscroll-behavior:contain}
+  html.menu #nav::before{opacity:0}
+  html.menu #nav .logo,html.menu #nav .logo em,html.menu .burger{color:#fff}
+  html.menu #nav .logo-pl svg{color:#fff}
+  html.menu #nav .logo-pl circle{fill:#ffffff33}
+  html.menu #nav .btn-blue{background:#fff;color:var(--blue)}
+  #mMenu nav{display:flex;flex-direction:column}
+  #mMenu nav button{display:flex;align-items:baseline;gap:14px;padding:16px 0;border-bottom:1px solid #ffffff33;color:#fff;text-align:left;font:800 clamp(34px,11vw,48px)/1 var(--sans);letter-spacing:-.05em;word-spacing:.07em}
+  #mMenu nav sup{width:24px;font:italic 600 14px/1 var(--serif);letter-spacing:0;color:var(--sun)}
+  .mm-foot{display:flex;gap:10px}
+  .mm-lang{flex:1;height:48px;border-radius:999px;box-shadow:inset 0 0 0 1px #ffffff66;color:#fff;font:600 15px/1 var(--sans)}
+  .mm-lang.on{background:#fff;color:var(--blue)}
+  /* how I work */
+  .in3-pin{padding-top:60px}
+  .in3-r{height:auto;margin-right:0}
+  .in2-s{font-size:clamp(26px,min(8.4vw,5.2svh),44px)}
+  .dr{max-height:44svh}
+  /* planet */
+  #index .wrap{height:100svh}
+  /* skills */
+  .sk-right{gap:34px}
+  .sk-vis{width:100%}
+  .sk-hint{display:flex!important}
+  .sk-hint+.sk-dots{margin-top:-18px}
+  .sk-dots{display:flex;gap:0;justify-content:space-between}
+  .sk-dots li{flex:1}
+  .sk-dots button{justify-content:center;width:100%;height:40px}
+  .sk-dots button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .sk-dots button i{width:10px;height:10px}
+  .sk-box{margin-top:3vh}
+  .sk-stick{padding-top:0!important}
+  .tw-h{font-size:min(10.6vw,52px)}
+  /* map: the detail sheet is out of the way until you pick something */
+  #mapx .mx-view{height:66svh}
+  #mapx .mx-panel{top:auto;bottom:10px;max-height:62svh;border-radius:22px;box-shadow:0 20px 60px -20px #0b164066,0 0 0 1px #0d13301a;visibility:hidden;transform:translateY(calc(100% + 30px));transition:transform .8s var(--ease),visibility 0s .8s}
+  #mapx.sel .mx-panel{visibility:visible;transform:none;transition:transform .8s var(--ease),visibility 0s}
+  .mx-ref{padding-right:44px}
+  /* the proud ones */
+  .pt-track .ft-stage{height:100svh}
+  .pp-in{grid-template-rows:auto auto;align-content:center;gap:24px;padding:76px 18px 84px}
+  .pp-art{aspect-ratio:16/10}
+  .pt-nav{left:18px!important;right:18px;bottom:18px!important}
+  .pt-nav li{flex:1}
+  .pt-nav button{width:100%;padding-bottom:8px}
+  .figs>div+div{padding-left:0}
+  /* profile */
+  .tk-seg{justify-self:start}
+  .cform input,.cform textarea{font-size:16px}
+  .at-hint,.ix-sub{max-width:none!important}
+}
+@media (max-width:900px) and (max-height:720px){
+  .pp-in{gap:16px;padding:70px 18px 66px}
+  .pp-art{aspect-ratio:16/8}
+  .pp-tags{display:none}
+}
+@media (max-width:380px){.tw-link b{font-size:13px;letter-spacing:-.02em}}
+/* phones on their side and very low windows */
+@media (max-width:900px) and (max-height:520px){
+  .hero,.hero-card{min-height:0!important}
+  .hero{height:100svh}
+  .hero-title{top:56%;font-size:min(8vw,14svh)}
+  .tblock{display:none}
+  .pt-cue{display:none}
+  .pt-anchor{width:min(62vw,40svh)}
+  #work .ft-head{padding-bottom:40svh}
+  .in3{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+  .in2-s{font-size:min(4vw,9vh)}
+  .dr{max-height:70svh}
+  #index .wrap{grid-template-columns:minmax(0,4fr) minmax(0,5fr)}
+  .pp-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:66px 18px 56px}
+  .pp-vis{order:0}
+  .pp-figs,.pp-tags{display:none}
+  .sk-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}

@@ -74,8 +74,8 @@ function art(kind, th = 'light'){
       return `<polygon points="${a0},${a1-h} ${b0},${b1-h} ${c0},${c1-h} ${d0},${d1-h}" fill="${c.top}"/><polygon points="${d0},${d1-h} ${c0},${c1-h} ${c0},${c1} ${d0},${d1}" fill="${c.ac}"/><polygon points="${c0},${c1-h} ${b0},${b1-h} ${b0},${b1} ${c0},${c1}" fill="${c.dk}"/>`; };
     [[-3,-3,40],[0,-3,62],[2.2,-.6,34],[-3,.6,52],[.6,1.8,28]].forEach(([x,y,h]) => s += box(x, y, h));
     [[-2.2,-2.2,40,'71°'],[.8,-2.2,62,'OK'],[-2.2,1.4,52,'!']].forEach(([x,y,h,l]) => { const p = iso(x,y);
-      s += `<path d="M${p[0]-9} ${p[1]-h-22} q9 -9 18 0 M${p[0]-15} ${p[1]-h-28} q15 -15 30 0" fill="none" stroke="${c.ac}" stroke-width="2" stroke-linecap="round"/><circle cx="${p[0]}" cy="${p[1]-h-13}" r="4" fill="${c.ac}"/><text x="${p[0]+18}" y="${p[1]-h-6}" ${M} fill="${c.fg}">${l}</text>`; });
-    return svg(s);
+      s += `<path d="M${p[0]-9} ${p[1]-h-22} q9 -9 18 0 M${p[0]-15} ${p[1]-h-28} q15 -15 30 0" fill="none" stroke="${c.ac}" stroke-width="2" stroke-linecap="round"/><circle cx="${p[0]}" cy="${p[1]-h-13}" r="4" fill="${c.ac}"/><text x="${p[0]}" y="${p[1]-h-44}" text-anchor="middle" ${M} fill="${c.fg}">${l}</text>`; });
+    return svg(`<g transform="translate(48 60) scale(.76)">${s}</g>`);
   }
   case 'sensors': {
     ['TEMP °C 71.4','VIB mm/s 2.8','OUT u/h 412'].forEach((l, i) => { const y = 22 + i*88; seed = 31 + i*7;
@@ -145,7 +145,8 @@ const ARROW = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke
 let lang;
 try { lang = localStorage.getItem('lang'); } catch(e) {}
 if (!T[lang]) lang = (navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en';
-const t = k => T[lang][k] ?? T.en[k] ?? k;
+/* on touch screens a text can have its own wording (key + '.touch') */
+const t = k => (!fine && T[lang][k + '.touch']) || (T[lang][k] ?? T.en[k] ?? k);
 const pt = p => p[lang] || p.en;
 
 function applyTexts(){
@@ -246,7 +247,16 @@ function buildSkills(){
   $('#skCells').innerHTML = D.map((d, i) => `<li><button type="button" class="sk-cell" data-i="${i}"><span class="fig sk-cf" data-fig="${d.art}"></span><span class="sk-cn"><b>${pad(i + 1)}</b><h4>${esc(pt(d)[0])}</h4><small>${esc(d.tools)}</small></span></button></li>`).join('');
   $$('#skCells .fig').forEach(b => new DotFig(b, b.dataset.fig, mobile() ? 90 : 120));
   if (!skFig) skFig = new DotFig($('#skCanvas'), D[0].art, mobile() ? 150 : 220);
-  const k = skI < 0 ? 0 : skI; skI = -1; setSkill(k, false);
+  const k = skI < 0 ? 0 : skI; skI = -1; setSkill(k, false); skFit();
+}
+/* the text box keeps the height of its longest skill, so nothing below jumps when it changes */
+function skFit(){
+  const box = $('.sk-txt'); if (!box || !box.offsetWidth) return;
+  const c = box.cloneNode(true); /* ids stay: some text sizes depend on them, and the copy is gone before anything else runs */
+  c.style.cssText = `position:absolute;visibility:hidden;min-height:0;left:0;box-sizing:border-box;width:${box.getBoundingClientRect().width}px`; box.parentNode.appendChild(c);
+  let h = 0; D.forEach(d => { const [n, p] = pt(d); c.children[1].textContent = n; c.children[2].textContent = p;
+    c.children[3].innerHTML = d.tools.split(' · ').map(x => `<span>${esc(x)}</span>`).join(''); c.children[4].innerHTML = whereHTML(d); h = Math.max(h, c.offsetHeight); });
+  c.remove(); box.style.minHeight = h + 'px';
 }
 function setSkill(i, anim = true){
   i = (i + D.length) % D.length; if (i === skI) return; const dir = i > skI ? 1 : -1; skI = i;
@@ -500,10 +510,10 @@ function heroDims(animate){
     el('text', {x: x0 + 4, y: cy, 'text-anchor': 'middle', transform: `rotate(-90 ${x0 + 4} ${cy})`}).textContent = hl;
   }
   /* detail A: a dashed ring round the key word and a leader to its note */
-  const cx = (em.l + em.r) / 2, cy = (em.t + em.b) / 2 + 2, rx = (em.r - em.l) / 2 + 22, ry = (em.b - em.t) / 2 - 2;
+  const cx = (em.l + em.r) / 2, cy = (em.t + em.b) / 2 + 2, rx = (em.r - em.l) / 2 + (m ? 10 : 18), ry = (em.b - em.t) / 2 - 2;
   draw.push(el('ellipse', {cx, cy, rx, ry, pathLength: 1}, 'ring'));
-  const sx = cx + rx * Math.cos(-.75), sy = cy + ry * Math.sin(-.75);
-  const ex = sx + (m ? 26 : 56), ey = sy - (m ? 40 : 62), lab = t('hero.det'), lw = lab.length * 7.2 + 40;
+  const sx = cx + rx * Math.cos(-.3), sy = cy + ry * Math.sin(-.3);
+  const ex = sx + 34, ey = Math.max(sy - 18, em.t + 16), lab = t('hero.det'), lw = lab.length * 7.2 + 40;
   if (ex + lw < W - 30){
     el('circle', {cx: sx, cy: sy, r: 3}, 'lead-dot');
     draw.push(el('path', {d: `M${sx} ${sy}L${ex} ${ey}H${ex + 24}`, pathLength: 1}));
@@ -704,7 +714,7 @@ function introDrawing(p){
   F(1, .2, `<text class="dr-l" x="430" y="192" text-anchor="end">02 · ${esc(t('in.d'))}</text>`);
   /* 3 · the answer */
   L(2, 0, .2, 'M240 352C240 372 238 380 236 398');
-  F(2, .15, `<text class="dr-l" x="430" y="392" text-anchor="end">03 · ${esc(t('in.a'))}</text>`);
+  F(2, .15, `<text class="dr-l" x="430" y="380" text-anchor="end">03 · ${esc(t('in.a'))}</text>`);
   L(2, .1, .35, 'M50 404V512H430');
   L(2, .2, .4, 'M50 476H430M50 440H430', 'dr-g');
   L(2, .3, .85, 'M58 500C110 494 140 482 180 470S250 446 292 428S370 414 412 410');
@@ -719,16 +729,16 @@ function buildIntro(){
   $('#inSteps').innerHTML = [1, 2, 3].map(k => `<li data-k="${k - 1}"><b>${pad(k)}</b><p>${esc(t('intro.p' + k))}</p></li>`).join('');
   const p = P[0];
   $('#inEx').innerHTML = introDrawing(p);
-  DR = $$('#inEx .dr-live [data-k]').map(e => ({e, k: +e.dataset.k, a: +e.dataset.a, b: e.dataset.b != null ? +e.dataset.b : +e.dataset.a + .15, path: e.tagName === 'path'}));
+  DR = $$('#inEx .dr-live [data-k]').map(e => ({e, k: +e.dataset.k, a: +e.dataset.a, b: e.dataset.b != null ? +e.dataset.b : +e.dataset.a + .15, path: e.tagName === 'path', grid: e.classList.contains('dr-g')}));
   rollify($('#inEx')); inK = -1; introProg(INP);
 }
 let inK = -1, INP = 0;
 const SEG = [[0, .3], [.3, .62], [.62, .94]];
 function introProg(p){
   INP = p; const k = p < SEG[1][0] ? 0 : p < SEG[2][0] ? 1 : 2;
-  $$('#inS .iw').forEach((e, j) => { const f = clamp((p - SEG[j][0]) / ((SEG[j][1] - SEG[j][0]) * .6), 0, 1); e.querySelector('path').style.strokeDashoffset = 1 - f; e.classList.toggle('on', j === k); e.classList.toggle('done', j < k); });
+  $$('#inS .iw').forEach((e, j) => { const f = clamp((p - SEG[j][0]) / ((SEG[j][1] - SEG[j][0]) * .6), 0, 1); e.querySelector('.u').style.clipPath = `inset(-100% ${((1 - f) * 104).toFixed(1)}% -100% -4%)`; e.classList.toggle('on', j === k); e.classList.toggle('done', j < k); });
   const f = SEG.map(([a, b]) => clamp((p - a) / ((b - a) * .85), 0, 1));
-  DR.forEach(o => { const v = clamp((f[o.k] - o.a) / Math.max(o.b - o.a, .01), 0, 1); if (o.path) o.e.style.strokeDashoffset = 1 - v; else o.e.style.opacity = v; });
+  DR.forEach(o => { const v = clamp((f[o.k] - o.a) / Math.max(o.b - o.a, .01), 0, 1); if (o.grid) o.e.style.opacity = v * .4; else if (o.path){ o.e.style.strokeDashoffset = 1 - v; o.e.style.visibility = v > 0 ? 'visible' : 'hidden'; } else o.e.style.opacity = v; });
   $('.dr-foot')?.classList.toggle('on', f[2] > .85);
   $('.in3-next')?.classList.toggle('on', p > .9);
   if (k === inK) return; inK = k;
@@ -1030,7 +1040,7 @@ function globeSize(){ const d = Math.min(devicePixelRatio || 1, 2); GL.dpr = d; 
 
 /* where the planet should be right now: each part of the map page has its own place, and between two parts it blends */
 const lerpA = (a, b, k) => ({x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, r: a.r + (b.r - a.r) * k, a: a.a + (b.a - a.a) * k});
-function globeSlot(){ const gb = $('#logoPl').getBoundingClientRect(); return {x: gb.left + gb.width / 2, y: gb.top + gb.height / 2, r: gb.width * .31, a: 1}; }
+function globeSlot(){ const gb = $('#logoPl').getBoundingClientRect(); return {x: gb.left + gb.width / 2, y: gb.top + gb.height / 2, r: gb.width * .31, a: 0}; }
 function globeAim(){
   const H = innerHeight, W = innerWidth, mob = W < 900;
   if (!mapOpen){
@@ -1038,14 +1048,18 @@ function globeAim(){
     const sec = $('#index').getBoundingClientRect(), wr = $('#index .wrap').getBoundingClientRect(), hid = document.documentElement.matches('.talking, .casing, .travel');
     const vis = sec.bottom > -60 && sec.top < H + 60, pin = clamp(-sec.top / Math.max(sec.height - H, 1), 0, 1), grow = .78 + .22 * smooth(0, .3, pin);
     GL.pin = pin;
-    if (mob) return {x: W / 2, y: wr.top + wr.height * .62, r: Math.min(W * .3, H * .22) * grow, a: vis && !hid ? 1 : 0};
+    /* it only shows while the page is light: the labels are drawn for that background */
+    const fade = Math.min(1 - smooth(H * .3, H * .6, sec.top), smooth(H * .5, H * .8, sec.bottom));
+    if (mob && H < 520) return {x: W * .74, y: wr.top + wr.height * .56, r: Math.min(W * .16, H * .27) * grow, a: vis && !hid ? fade : 0};
+    /* on a phone it takes the room left under the words */
+    if (mob){ const hb = $('#index .gr-head').getBoundingClientRect().bottom, room = wr.bottom - hb; return {x: W / 2, y: hb + room * .48, r: Math.min(W * .3, H * .22, room * .34) * grow, a: vis && !hid ? fade : 0}; }
     const hd = $('#index .gr-head').getBoundingClientRect(), left = hd.right + 40, cx = left + (W - left) / 2;
-    return {x: cx, y: wr.top + wr.height * .53, r: Math.min(H * .34, (W - left) * .27) * grow, a: vis && !hid ? 1 : 0};
+    return {x: cx, y: wr.top + wr.height * .53, r: Math.min(H * .34, (W - left) * .27) * grow, a: vis && !hid ? fade : 0};
   }
   const v = $('#mxView').getBoundingClientRect(), pt = $('#portal');
   const A = {
     map: (() => { const pw = !mob && mapEl.classList.contains('sel') ? $('#mxPanel').offsetWidth + 20 : 0, w = v.width - pw;
-      return {x: v.left + w / 2, y: v.top + (v.height - 70) / 2, r: Math.min(w / 1.5, v.height - 70) * .3 * GL.zoom, a: 1}; })(),
+      return {x: v.left + w / 2, y: v.top + (v.height - 70) / 2, r: Math.min(w / 1.5, v.height - 70) * (mob ? .4 : .3) * GL.zoom, a: 1}; })(),
     all: mob ? globeSlot() : {x: W * .19, y: H * .52, r: Math.min(W * .085, H * .19), a: 1},
     portal: (() => { if (!pt) return globeSlot(); const b = pt.getBoundingClientRect(); return {x: b.left + b.width / 2, y: b.top + b.height / 2, r: b.width / 2, a: 1}; })(),
     ret: globeSlot()
@@ -1055,6 +1069,8 @@ function globeAim(){
   secs.forEach((s, k) => { if (s[1].getBoundingClientRect().top <= c) i = k; });
   const cur = secs[i], nx = secs[i + 1]; let out = A[cur[0]], mode = cur[0];
   if (nx){ const d = nx[1].getBoundingClientRect().top - c, k = smooth(0, 1, 1 - d / (H * .45)); if (k > 0){ out = lerpA(A[cur[0]], A[nx[0]], k); if (k > .5) mode = nx[0]; } }
+  /* between the list and the proud ones it fades, so it never crosses that section's title */
+  if (cur[0] === 'all' && pt){ const ht = $('#work').getBoundingClientRect().top; if (ht < H){ const before = ht > H * .7; mode = before ? 'all' : 'portal'; out = {...(before ? A.all : A.portal), a: before ? smooth(H * .7, H * .95, ht) : 1 - smooth(H * .5, H * .7, ht)}; } }
   GL.mode = mode; return out;
 }
 function globeProject(p){
@@ -1088,7 +1104,7 @@ function globeFrame(dt){
   let look = GL.look;
   if (mapOpen && GL.mode === 'all' && GL.act != null) look = lookAt(GL.by['h' + GL.act].p);
   if (mapOpen && GL.mode === 'portal'){ const p = FEAT()[ftI]; if (p) look = lookAt(GL.by['h' + P.indexOf(p)].p); }
-  const slot = mapOpen && (GL.mode === 'ret' || GL.mode === 'all' && innerWidth < 900); if (document.documentElement.classList.contains('gl-slot') !== slot) document.documentElement.classList.toggle('gl-slot', slot);
+  const slot = false; if (document.documentElement.classList.contains('gl-slot') !== slot) document.documentElement.classList.toggle('gl-slot', slot);
   const zi = slot && c.r < 40 ? '165' : '139'; if (GL.c.style.zIndex !== zi) GL.c.style.zIndex = zi;
   if (GL.drag){ /* the hand leads */ }
   else if (look){ const d = Math.atan2(Math.sin(look[0] - c.yaw), Math.cos(look[0] - c.yaw)), kg = 1 - Math.exp(-dt / 300); c.yaw += d * kg; c.pitch += (look[1] - c.pitch) * kg; }
@@ -1160,6 +1176,7 @@ function globeDraw(){
   if (mode === 'page'){ keep('#index .gr-head'); }
   if (mode === 'map'){ keep('.at-side'); if (mapEl.classList.contains('sel')) keep('#mxPanel'); keep('.mx-ctl'); keep('#atIndex'); keep('.at-down'); }
   if (mode === 'all'){ keep('#pcs'); keep('#rows'); keep('#atAll .wrap > .h2'); keep('#atAll .at-pp'); keep('#allMode'); }
+  if (mapOpen){ keep('#work .ft-head .h2'); keep('#work .ft-head .kick'); keep('#work .ft-sub'); }
   if (mode === 'portal'){ keep('#ptNav'); keep('#ptCue'); }
   const rank = n => (n.k === focus ? 0 : on && on.has(n.k) ? 1 : n.kind === 'hub' ? 2 : 3);
   x.textBaseline = 'middle';
@@ -1576,7 +1593,7 @@ $('#ftMini').addEventListener('click', e => { const n = e.target.closest('[data-
 /* about me, in numbers */
 function buildNums(){
   const tools = TOOLS.reduce((a, [, xs]) => a + xs.length, 0);
-  $('#tkNums').innerHTML = [[3, lang === 'es' ? '.º' : 'rd', 'me.n1'], [3, '', 'me.n2'], [P.length, '', 'me.n3'], [tools, '', 'me.n4']].map(([v, suf, k]) => `<div><b data-to="${v}">${v}</b><i>${suf}</i><span>${esc(t(k))}</span></div>`).join('');
+  $('#tkNums').innerHTML = [[3, lang === 'es' ? 'º' : 'rd', 'me.n1'], [3, '', 'me.n2'], [P.length, '', 'me.n3'], [tools, '', 'me.n4']].map(([v, suf, k]) => `<div><b data-to="${v}">${v}</b><i>${suf}</i><span>${esc(t(k))}</span></div>`).join('');
 }
 function countNums(){ if (reduce) return; $$('#tkNums b').forEach((b, i) => { const o = {v: 0}, to = +b.dataset.to; gsap.to(o, {v: to, duration: 1.4, delay: .7 + i * .1, ease: 'expo.out', onUpdate: () => b.textContent = Math.round(o.v)}); }); }
 
@@ -1625,8 +1642,8 @@ gsap.ticker.add((time, dt) => {
   const max = document.documentElement.scrollHeight - vh, p = max > 0 ? clamp(scrollY / max, 0, 1) : 0;
   $('#bar').style.transform = `scaleX(${p})`; $('#pillProg').style.transform = `scaleX(${p})`;
 });
-let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (Math.abs(innerWidth - vw) < 2 && Math.abs(innerHeight - vh) < 120) return; const wasM = mobile(); vw = innerWidth; vh = innerHeight; if (wasM !== mobile()) buildGraph(); scenes(); segsMove(); if (mapOpen){ buildMap(); const f = mxFitVals(); MX.fit = f.s; mxSelect(null, null); } else MXG = null; }, 200); });
-document.fonts?.ready.then(() => { heroDims(false); ScrollTrigger.refresh(); });
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (Math.abs(innerWidth - vw) < 2 && Math.abs(innerHeight - vh) < 120) return; const wasM = mobile(); vw = innerWidth; vh = innerHeight; if (wasM !== mobile()) buildGraph(); skFit(); scenes(); segsMove(); if (mapOpen){ buildMap(); const f = mxFitVals(); MX.fit = f.s; mxSelect(null, null); } else MXG = null; }, 200); });
+document.fonts?.ready.then(() => { skFit(); heroDims(false); ScrollTrigger.refresh(); });
 addEventListener('load', () => ScrollTrigger.refresh());
 
 function heroIn(){
@@ -1692,7 +1709,7 @@ function buildFan(){
       <div class="pp-vis"><div class="pp-win" data-open="${p.id}"><div class="pp-bar"><i></i><i></i><i></i><span>${esc(status(p))}</span></div><div class="pp-art">${art(p.shots[0], th(p).art)}</div></div></div>
     </div></article>`; }).join('');
   /* a project with a site of its own shows it live in its window */
-  F.forEach((p, i) => { if (!p.demo || PT.live[p.id] === false) return;
+  F.forEach((p, i) => { if (!p.demo || innerWidth < 900 || PT.live[p.id] === false) return;
     const put = () => { const w = $(`#ptPanels .pp[data-i="${i}"] .pp-art`); if (w) w.innerHTML = `<iframe src="${esc(p.demo)}" title="${esc(short(p))}" loading="lazy" tabindex="-1"></iframe>`; };
     if (PT.live[p.id]) return put();
     fetch(p.demo, {method: 'HEAD'}).then(r => { PT.live[p.id] = r.ok; if (r.ok) put(); }).catch(() => { PT.live[p.id] = false; }); });
@@ -1754,7 +1771,7 @@ function jump(sec){
   setTimeout(() => { busy = false; }, dur * 1000 + 80);
 }
 function navFrame(){
-  const solid = mapOpen ? atlasEl.scrollTop > 8 : caseOpen ? true : scrollY > 24;
+  const solid = mapOpen ? atlasEl.scrollTop > 8 : caseOpen ? true : talkOpen ? talkEl.scrollTop > 8 : scrollY > 24;
   nav.classList.toggle('solid', !!solid); nav.classList.remove('hide'); document.body.classList.remove('nav-away');
 }
 
@@ -1788,7 +1805,29 @@ $('#atLegend').addEventListener('pointerleave', () => { if (!MX.sel) GL.look = n
   vis.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = vis.getBoundingClientRect(); cur.style.transform = `translate(${e.clientX - r.left}px, ${e.clientY - r.top}px)`; label(side(e)); vis.classList.add('cur-on'); }, {passive: true});
   vis.addEventListener('pointerleave', () => vis.classList.remove('cur-on'));
   vis.addEventListener('click', e => { skGo(skI + side(e)); label(side(e)); });
-  addEventListener('keydown', e => { if (!skIn || mapOpen || talkOpen || caseOpen || skMode !== 'one') return; if (e.key === 'ArrowRight'){ skGo(skI + 1); } else if (e.key === 'ArrowLeft'){ skGo(skI - 1); } });
+})();
+
+/* phones: the sections live in a menu that drops from the bar */
+(() => {
+  const nr = $('#nav .nav-r'); if (!nr) return;
+  nr.insertAdjacentHTML('beforeend', '<button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="mMenu"><i></i><i></i></button>');
+  document.body.insertAdjacentHTML('beforeend', `<div id="mMenu" hidden><nav aria-label="Menu">${[['index', 'nav.projects'], ['atlas', 'nav.map'], ['skills', 'nav.skills'], ['about', 'nav.about']].map(([s, k], i) => `<button type="button" data-go="${s}"><sup>${pad(i + 1)}</sup><span data-i18n="${k}">${esc(t(k))}</span></button>`).join('')}</nav><div class="mm-foot"><button type="button" class="mm-lang" data-l="en">English</button><button type="button" class="mm-lang" data-l="es">Castellano</button></div></div>`);
+  const b = $('#burger'), m = $('#mMenu'); let open = false;
+  const set = on => { if (on === open) return; open = on; b.setAttribute('aria-expanded', on); b.setAttribute('aria-label', t(on ? 'ui.close' : 'nav.menu'));
+    document.documentElement.classList.toggle('menu', on); if (on) lenis?.stop(); else if (!talkOpen && !caseOpen && !mapOpen) lenis?.start();
+    if (on){ m.hidden = false; $$('.mm-lang', m).forEach(x => x.classList.toggle('on', x.dataset.l === lang)); }
+    gsap.killTweensOf(m); if (reduce){ m.hidden = !on; return; }
+    gsap.to(m, {clipPath: on ? 'inset(0% 0% 0% 0%)' : 'inset(0% 0% 100% 0%)', duration: on ? .6 : .4, ease: 'expo.inOut', onComplete: () => { if (!open) m.hidden = true; }});
+    if (on) gsap.fromTo($$('nav button, .mm-foot', m), {y: 30, opacity: 0}, {y: 0, opacity: 1, duration: .6, ease: 'expo.out', stagger: .05, delay: .2}); };
+  if (!reduce) gsap.set(m, {clipPath: 'inset(0% 0% 100% 0%)'});
+  b.setAttribute('aria-label', t('nav.menu'));
+  b.addEventListener('click', () => set(!open));
+  m.addEventListener('click', e => { const g = e.target.closest('[data-go]'), l = e.target.closest('.mm-lang');
+    if (g){ set(false); setTimeout(() => $(`.pill [data-sec="${g.dataset.go}"]`).click(), reduce ? 0 : 260); }
+    else if (l){ set(false); if (l.dataset.l !== lang) setTimeout(() => $('#lang').click(), reduce ? 0 : 260); } });
+  $('#nav').addEventListener('click', e => { if (open && !e.target.closest('#burger')) set(false); }, true);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && open){ set(false); b.focus(); } });
+  addEventListener('resize', () => { if (open && innerWidth > 900) set(false); });
 })();
 
 function v27Frame(){ navFrame(); if (mapOpen){ peekPlace(); const b = $('#navBack span'); if (b && b.textContent !== t('at.back')) b.textContent = t('at.back'); } }
